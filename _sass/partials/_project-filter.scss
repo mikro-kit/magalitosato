@@ -1,0 +1,64 @@
+// Umbau 2026-12 (Lena): Filter-Leiste der Projektseite + Ausblend-Logik.
+// Kontext: .section__projects (Grund $highlight-color02 / dark-cyan).
+
+.project-filter {
+  padding: 0 28 * $to-rems + rem 24 * $to-rems + rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24 * $to-rems + rem 40 * $to-rems + rem;
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8 * $to-rems + rem;
+  }
+
+  &__label {
+    font-family: $header-font-family;
+    font-weight: $fw-bold;
+    font-size: 12 * $to-rems + rem;
+    letter-spacing: 1.5 * $to-rems + rem;
+    text-transform: uppercase;
+    color: $prussian-blue;
+    opacity: 1;
+    margin-right: 4 * $to-rems + rem;
+  }
+
+  &__btn {
+    appearance: none;
+    cursor: pointer;
+    font-family: $header-font-family;
+    font-weight: $fw-bold;
+    background: transparent;
+    color: $white;
+    border: 2px solid rgba($white, .5);
+    border-radius: 999px;
+    padding: 6 * $to-rems + rem 16 * $to-rems + rem;
+    font-size: 14 * $to-rems + rem;
+    line-height: 1;
+    letter-spacing: .02rem;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+
+    &:hover {
+      border-color: $white;
+    }
+
+    &.is-active {
+      background: $white;
+      color: $text-color;
+      border-color: $white;
+    }
+  }
+
+  // Leerzustand, wenn kein Projekt zur Auswahl passt.
+  &__empty {
+    padding: 0 28 * $to-rems + rem 40 * $to-rems + rem;
+    color: $white;
+  }
+}
+
+// Vom Filter ausgeblendete Karten.
+.project-card.is-hidden {
+  display: none;
+}

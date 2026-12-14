@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+{% comment %}
+  Landing Page — magali tosato
+  Reihenfolge:
+    1) Header/Menü (via default.html)
+    2) Intro-Satz (aus index.md, {{ content }}) — Link mikrokit.de + Instagram
+    3) Bio-Sektion + Porträtfoto
+    4) Kontakt
+{% endcomment %}
+
+{{ content }}
+
+{% include bio-section.html %}
+
+{% include contact-section.html %}

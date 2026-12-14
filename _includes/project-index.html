@@ -1,0 +1,154 @@
+{% comment %}
+  project-index.html — Umbau 2026-12 (Lena)
+  Eigene Projektseite mit clientseitigem Vanilla-JS-Filter über drei Achsen:
+    1. Sprachfassung der Seite   -> data-language (de/fr)
+    2. Zeit / Status             -> data-status   (past/current/upcoming)
+    3. Typ                       -> data-scope    (production/coproduction)
+  Die Karten tragen die Werte als data-Attribute; das JS blendet nicht
+  passende Karten per .is-hidden aus. Kein Framework, kein Build-Schritt.
+
+  Hinweis: status/scope sind teils PLATZHALTER (siehe Projekt-Frontmatter) —
+  der Filter funktioniert, die Zuordnung verfeinern Sadek/Magali später.
+{% endcomment %}
+
+{% assign L = page.lang %}
+
+{% comment %} Zweisprachige Labels direkt hier, damit keine zusätzliche Datendatei nötig ist {% endcomment %}
+{% if L == "fr" %}
+  {% assign lbl_all       = "tout" %}
+  {% assign lbl_lang_t    = "Langue de la page" %}
+  {% assign lbl_time_t    = "Dans le temps" %}
+  {% assign lbl_type_t    = "Type" %}
+  {% assign lbl_de        = "allemand" %}
+  {% assign lbl_fr        = "français" %}
+  {% assign lbl_past      = "passé" %}
+  {% assign lbl_current   = "en cours" %}
+  {% assign lbl_upcoming  = "à venir" %}
+  {% assign lbl_prod      = "production" %}
+  {% assign lbl_copro     = "coproduction" %}
+  {% assign lbl_none      = "Aucune production ne correspond à ce filtre." %}
+{% else %}
+  {% assign lbl_all       = "alle" %}
+  {% assign lbl_lang_t    = "Sprachfassung" %}
+  {% assign lbl_time_t    = "Zeit" %}
+  {% assign lbl_type_t    = "Art" %}
+  {% assign lbl_de        = "deutsch" %}
+  {% assign lbl_fr        = "französisch" %}
+  {% assign lbl_past      = "vergangen" %}
+  {% assign lbl_current   = "läuft" %}
+  {% assign lbl_upcoming  = "demnächst" %}
+  {% assign lbl_prod      = "Produktion" %}
+  {% assign lbl_copro     = "Koproduktion" %}
+  {% assign lbl_none      = "Zu dieser Auswahl gibt es keine Produktion." %}
+{% endif %}
+
+<div class="section__projects" id="Projekte">
+  <div class="row">
+    {% assign heading = site.data.nav.navItems | where: "ref", "projects" %}
+    <h1 class="section__heading">{{ heading[0].title[L] }}</h1>
+  </div>
+
+  {% comment %} ---------- Filter-Leiste ---------- {% endcomment %}
+  <div class="row project-filter js-project-filter">
+
+    <div class="project-filter__group">
+      <span class="project-filter__label">{{ lbl_lang_t }}</span>
+      <button class="project-filter__btn is-active" data-axis="language" data-value="all">{{ lbl_all }}</button>
+      <button class="project-filter__btn" data-axis="language" data-value="de">{{ lbl_de }}</button>
+      <button class="project-filter__btn" data-axis="language" data-value="fr">{{ lbl_fr }}</button>
+    </div>
+
+    <div class="project-filter__group">
+      <span class="project-filter__label">{{ lbl_time_t }}</span>
+      <button class="project-filter__btn is-active" data-axis="status" data-value="all">{{ lbl_all }}</button>
+      <button class="project-filter__btn" data-axis="status" data-value="current">{{ lbl_current }}</button>
+      <button class="project-filter__btn" data-axis="status" data-value="upcoming">{{ lbl_upcoming }}</button>
+      <button class="project-filter__btn" data-axis="status" data-value="past">{{ lbl_past }}</button>
+    </div>
+
+    <div class="project-filter__group">
+      <span class="project-filter__label">{{ lbl_type_t }}</span>
+      <button class="project-filter__btn is-active" data-axis="scope" data-value="all">{{ lbl_all }}</button>
+      <button class="project-filter__btn" data-axis="scope" data-value="production">{{ lbl_prod }}</button>
+      <button class="project-filter__btn" data-axis="scope" data-value="coproduction">{{ lbl_copro }}</button>
+    </div>
+
+  </div>
+
+  {% comment %} ---------- Karten ---------- {% endcomment %}
+  <div class="row content__projects js-project-grid">
+
+  {% assign projects = site.projects | where: "lang", L | where_exp: "p", "p.published != false" | sort: "year" | reverse %}
+
+  {% for project in projects %}
+
+    <div class="row project-card js-project-card"
+         data-language="{{ project.language | default: project.lang }}"
+         data-status="{{ project.status | default: 'past' }}"
+         data-scope="{{ project.scope | default: 'production' }}">
+      <a href="{{ project.url | relative_url }}" class="project-card__link">
+        <div class="col-8">
+          <div class="project-card__img-padding">
+            <img src="{{ project.image-url | append: '?fm=jpg&q=50&f=center&fit=fill&'}}w=1507&h=1507" alt="" class="project-card__img"
+            srcset="{{ project.image-url | append: '?fm=jpg&q=50&f=center&fit=fill&'}}w=488&h=488 488w,
+                    {{ project.image-url | append: '?fm=jpg&q=50&f=center&fit=fill&'}}w=754&h=754 754w,
+                    {{ project.image-url | append: '?fm=jpg&q=50&f=center&fit=fill&'}}w=1122&h=1122 1122w,
+                    {{ project.image-url | append: '?fm=jpg&q=50&f=center&fit=fill&'}}w=1507&h=1507 1507w"
+            sizes="(max-width: 414px) 100%, (max-width: 737px) 50%, (max-width: 768px) 100%, 66,66%">
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="project-card__content">
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__meta"><span class="project-card__meta-year">{{ project.year }}</span>–<span class="project-card__meta-location">{{ project.location }}</span></p>
+            {{ project.excerpt }}
+          </div>
+        </div>
+      </a>
+    </div>
+
+  {% endfor %}
+
+  </div> <!-- end content__projects -->
+
+  <p class="project-filter__empty js-project-empty" hidden>{{ lbl_none }}</p>
+
+</div> <!-- end section__projects -->
+
+<script>
+// Projekt-Filter (Vanilla JS, Umbau 2026-12 Lena). Drei Achsen, kombinierbar.
+(function () {
+  var root = document.querySelector('.js-project-filter');
+  if (!root) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.js-project-card'));
+  var empty = document.querySelector('.js-project-empty');
+  var active = { language: 'all', status: 'all', scope: 'all' };
+
+  function apply() {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var ok =
+        (active.language === 'all' || card.getAttribute('data-language') === active.language) &&
+        (active.status   === 'all' || card.getAttribute('data-status')   === active.status) &&
+        (active.scope    === 'all' || card.getAttribute('data-scope')    === active.scope);
+      card.classList.toggle('is-hidden', !ok);
+      if (ok) visible++;
+    });
+    if (empty) empty.hidden = visible !== 0;
+  }
+
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('.project-filter__btn');
+    if (!btn) return;
+    var axis = btn.getAttribute('data-axis');
+    active[axis] = btn.getAttribute('data-value');
+    // aktiven Zustand pro Achse spiegeln
+    root.querySelectorAll('.project-filter__btn[data-axis="' + axis + '"]').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    apply();
+  });
+
+  apply();
+})();
+</script>

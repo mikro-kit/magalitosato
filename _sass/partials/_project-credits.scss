@@ -1,0 +1,65 @@
+// Umbau 2026-12 (Lena): „Credits & Partner"-Block auf Projektdetailseiten.
+// Steht im weißen .section__neutral, deutlich abgesetzt vom Beschreibungstext.
+
+.project-credits {
+  margin-top: 56 * $to-rems + rem;
+  padding-top: 32 * $to-rems + rem;
+  border-top: 1px solid rgba($text-color, .18);
+
+  &__heading {
+    font-size: 15 * $to-rems + rem;
+    letter-spacing: 2 * $to-rems + rem;
+    text-transform: uppercase;
+    color: $default-color;
+    margin: 0 0 24 * $to-rems + rem;
+  }
+
+  // Zweispaltige Definitionsliste: Rolle links, Namen rechts.
+  &__list {
+    margin: 0;
+
+    @media screen and (min-width: $breakpoint-tablet-portrait + 0px) {
+      display: grid;
+      grid-template-columns: 14rem 1fr;
+      column-gap: 24 * $to-rems + rem;
+      row-gap: 10 * $to-rems + rem;
+      align-items: baseline;
+    }
+
+    dt {
+      font-weight: $fw-bold;
+      color: $text-color;
+      margin-top: 12 * $to-rems + rem;
+
+      @media screen and (min-width: $breakpoint-tablet-portrait + 0px) {
+        margin-top: 0;
+      }
+    }
+
+    dd {
+      margin: 0 0 4 * $to-rems + rem;
+      color: $text-color;
+      line-height: 1.5;
+    }
+  }
+
+  // Partner (Produktion / Koproduktion) extra hervorgehoben.
+  &__partners {
+    margin-top: 28 * $to-rems + rem;
+    padding-top: 20 * $to-rems + rem;
+    border-top: 1px dashed rgba($text-color, .18);
+  }
+
+  &__partner {
+    margin: 0 0 8 * $to-rems + rem;
+    color: $text-color;
+    line-height: 1.5;
+  }
+
+  &__partner-label {
+    display: inline-block;
+    min-width: 8rem;
+    font-weight: $fw-bold;
+    color: $default-color;
+  }
+}

@@ -1,0 +1,37 @@
+// =====================
+// Font variables — magali tosato
+// =====================
+//
+// Source Serif 4 für Fließtext/Headings (ruhig, redaktionell),
+// Inter als schlichte Grotesk für Navigation/Labels.
+
+// Font weights
+$light: 300;
+$regular: 400;
+$fw-bold: 600;
+$fw-black: 700;
+
+// Base Font = Source Serif 4
+$base-font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+$base-font-weight: $regular;
+$base-font-size: 14 * $to-rems;
+$base-line-height: 1.55;
+
+// Fixed Font
+$fixed-font-family: monospace;
+$fixed-font-size: 1rem;
+$fixed-line-height: $base-line-height;
+
+// Headings = Source Serif 4 (semibold)
+$header-font-family: 'Source Serif 4', Georgia, serif;
+$header-font-weight: $fw-bold;
+$header-font-size: 14 * $to-rems;
+$header-line-height: 1.25;
+
+$header-alt-font-family: 'Source Serif 4', Georgia, serif;
+
+// Nav / Labels = Inter (schlichte Grotesk)
+$nav-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+// Quotes
+$quote-font-family: 'Source Serif 4', Georgia, serif;

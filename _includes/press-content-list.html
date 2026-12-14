@@ -1,0 +1,27 @@
+{% comment %}
+  press-content-list.html — Umbau 2026-12 (Lena)
+  Neues, ruhiges redaktionelles Blockzitat statt Karteikarten.
+  Aufbau je Stimme:
+    <blockquote> Zitattext </blockquote>
+    <cite>  Autor · Medium · Datum  (+ optional Artikeltitel) </cite>
+  Erwartet die Variable `articles` (vom aufrufenden Template gesetzt).
+  Einträge mit `published: FALSE` werden nicht ausgegeben.
+{% endcomment %}
+
+<div class="press-quotes">
+  {% for article in articles %}
+    {% unless article.published == false %}
+    <figure class="press-quote">
+      <blockquote class="press-quote__text">
+        {{ article.content }}
+      </blockquote>
+      <figcaption class="press-quote__source">
+        {% if article.author %}<span class="press-quote__author">{{ article.author }}</span>{% endif %}
+        {% if article.paper %}<span class="press-quote__paper">{{ article.paper }}</span>{% endif %}
+        {% if article.published and article.published != false %}<span class="press-quote__date">{{ article.published }}</span>{% endif %}
+        {% if article.title and article.title != "Template" %}<span class="press-quote__title">{{ article.title }}</span>{% endif %}
+      </figcaption>
+    </figure>
+    {% endunless %}
+  {% endfor %}
+</div>

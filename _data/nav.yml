@@ -1,0 +1,37 @@
+# Navigation — magali tosato
+# Vier Hauptpunkte:
+#   - Regiearbeiten    -> eigene Seite (/regie/), speist aus geteiltem Content-Pool
+#   - Weitere Projekte -> eigene Seite (/arbeiten/), eigener Topf (_arbeiten)
+#   - Biografie        -> Anker auf der Landing Page (/#Biografie)
+#   - Kontakt          -> Anker auf der Landing Page (/#Kontakt)
+# ref-Werte werden an mehreren Stellen (Header, Drawer, Footer) als Schlüssel genutzt.
+
+navItems:
+
+- title:
+    de: Regiearbeiten
+    fr: mises en scène
+  ref: regie
+  top-url: /regie/
+  side-url: /regie/
+
+- title:
+    de: Weitere Projekte
+    fr: autres projets
+  ref: arbeiten
+  top-url: /arbeiten/
+  side-url: /arbeiten/
+
+- title:
+    de: Biografie
+    fr: biographie
+  ref: bio
+  top-url: /#Biografie
+  side-url: /#Biografie
+
+- title:
+    de: Kontakt
+    fr: contact
+  ref: contact
+  top-url: /#Kontakt
+  side-url: /#Kontakt

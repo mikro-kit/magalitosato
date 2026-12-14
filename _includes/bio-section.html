@@ -1,0 +1,28 @@
+{% comment %}
+  Bio-Sektion (Anker #Biografie): Porträtfoto + Vita.
+  Zieht aus _members/<lang>/01_magali.md (Platzhalter-Text + Foto mt_team-*).
+{% endcomment %}
+{% assign magali = site.members | where: "lang", page.lang | where: "ref", "magali" | first %}
+{% capture memberpath %}{{ magali.image | prepend: "/assets/images/team/" }}_team-{% endcapture %}
+{% assign picWidth = '427 768 854 1134' | split: ' ' %}
+{% capture srcsetString %}
+  {% for item in picWidth %}
+    {% if forloop.last %}{% capture appendix %}{{ item }}.jpg {{ item }}w{% endcapture %}
+    {% else %}{% capture appendix %}{{ item }}.jpg {{ item }}w,{% endcapture %}{% endif %}
+    {{ memberpath | append: appendix }}
+  {% endfor %}
+{% endcapture %}
+
+<div class="section__team" id="Biografie">
+  <div class="row">
+    <h2 class="section__heading">{% if page.lang == "fr" %}biographie{% else %}biografie{% endif %}</h2>
+  </div>
+  <div class="row team-member" id="{{ magali.title | replace:' ', '-' }}">
+    <div class="row">
+      <div class="col-5"><img class="section__team-img" src="{{ memberpath | append: '1134.jpg' | relative_url }}" alt="Magali Tosato" srcset="{{ srcsetString }}"></div>
+      <div class="col-7 section__team-vita">
+        {{ magali.content }}
+      </div>
+    </div>
+  </div> <!-- end team-member -->
+</div>

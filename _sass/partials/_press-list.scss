@@ -1,0 +1,85 @@
+// Umbau 2026-12 (Lena): ruhiges, redaktionelles Blockzitat statt Karteikarten.
+// Kontext: .section__press (dunkler Grund, prussian-blue, weiße Schrift).
+
+.press-list__title {
+  color: $color-font-section-press;
+  padding: 0 28 * $to-rems + rem;
+  margin-bottom: 24 * $to-rems + rem;
+
+  &--home {
+    padding: 0 20 * $to-rems + rem;
+  }
+}
+
+.press-quotes {
+  @include cols(12);
+  padding: 0 28 * $to-rems + rem;
+  margin: 0 auto;
+  max-width: 820 * $to-rems + rem;
+}
+
+.press-quote {
+  margin: 0 0 56 * $to-rems + rem;
+  padding: 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // Zitat selbst: etwas größer, luftig, mit ruhigem linken Rand statt Box/Schatten.
+  &__text {
+    color: $color-font-section-press;
+    font-size: 20 * $to-rems + rem;
+    line-height: 1.5;
+    font-style: italic;
+    letter-spacing: normal;
+    margin: 0;
+    padding-left: 24 * $to-rems + rem;
+    border-left: 2px solid $circle-white;
+
+    @media screen and (min-width: $breakpoint-tablet-portrait + 0px) {
+      font-size: 22 * $to-rems + rem;
+      padding-left: 32 * $to-rems + rem;
+    }
+
+    p {
+      margin: 0 0 12 * $to-rems + rem;
+      letter-spacing: normal;
+      font-size: inherit;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Quelle darunter: klein, aufrecht, gedämpft; Teile durch „·" getrennt.
+  &__source {
+    display: block;
+    margin-top: 14 * $to-rems + rem;
+    padding-left: 24 * $to-rems + rem;
+    font-size: 13 * $to-rems + rem;
+    font-style: normal;
+    line-height: 1.4;
+    color: $circle-white;
+
+    @media screen and (min-width: $breakpoint-tablet-portrait + 0px) {
+      padding-left: 32 * $to-rems + rem;
+    }
+
+    span + span::before {
+      content: " · ";
+      opacity: .6;
+    }
+  }
+
+  &__author {
+    font-weight: $fw-bold;
+    color: $color-font-section-press;
+  }
+
+  &__title {
+    font-style: italic;
+    opacity: .85;
+  }
+}

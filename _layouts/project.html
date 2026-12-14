@@ -1,0 +1,103 @@
+---
+layout: default
+---
+<div class="section__title">
+  <div class="turbotron">
+    <div class="turbotron-slide">
+      <div class="header-circle__parent">
+        <div class="header-circle__quote">
+          <div class="header-circle__text">
+            <p class="header-circle__text--quote"><strong>{{ page.title }}</strong>{% if page.subtitle %}<br>{{ page.subtitle }}{% endif %}</p>
+          </div>
+        </div>
+      </div> <!-- end circle__parent -->
+      <div class="turbotron-flex-frame">
+        <picture>
+          <source media="(max-aspect-ratio: 6/10)" srcset="{{ project.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=640&h=1137 640w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=750&h=1333 750w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1242&h=2208 3x" sizes="100%">
+          <source media="(max-aspect-ratio: 3/4)" srcset="{{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1536&h=2047 1536w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=2024&h=2698 2024w" sizes="100%">
+          <source media="(max-aspect-ratio: 4/3)" srcset="{{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=800&h=600 800w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=2024&h=1518 2024w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=2732&h=2049 2732w" sizes="100%">
+          <source media="(min-aspect-ratio: 10/6)" srcset="{{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1136&h=639 1136w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1334&h=750 1334w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1920&h=1080 1920w, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=2208&h=1242 3x, {{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=2560&h=1440 2560w" sizes="100%">
+          <img src="{{ page.image-url | append: '?fm=jpg&q=50&f=top&fit=fill&' }}w=1920&h=1080" alt="" draggable="false">
+        </picture>
+      </div> <!-- end turbotron-flex-frame -->
+    </div> <!-- end turbotron-slide -->
+  </div> <!-- end turbotron -->
+</div> <!-- end section__title -->
+
+<div class="section__neutral">
+  <div class="row">
+    <div class="offset-1 col-10 content__project-item">
+
+      {{ content }}
+
+      {% comment %}
+        Umbau 2026-12 (Lena): strukturierter „Credits & Partner"-Block.
+        Wird nur gerendert, wenn im Projekt-Frontmatter ein `credits`-Block
+        gepflegt ist (siehe _projects/*/TEMPLATE.md). Er steht typografisch
+        klar abgesetzt vom Beschreibungstext. Bei Projekten ohne `credits`
+        bleiben die bisherigen **Fettzeilen** im Fließtext unverändert sichtbar,
+        bis Sadek/Magali sie in den strukturierten Block überführen.
+      {% endcomment %}
+      {% if page.credits %}
+        {% assign c = page.credits %}
+        {% if page.lang == "fr" %}
+          {% assign t_credits = "Générique & partenaires" %}
+          {% assign t_text = "Texte" %}{% assign t_regie = "Mise en scène" %}
+          {% assign t_dram = "Dramaturgie" %}{% assign t_buehne = "Scénographie & costumes" %}
+          {% assign t_musik = "Musique" %}{% assign t_licht = "Lumière" %}
+          {% assign t_mit = "Avec" %}
+          {% assign t_prod = "Production" %}{% assign t_copro = "Coproduction" %}
+        {% else %}
+          {% assign t_credits = "Credits & Partner" %}
+          {% assign t_text = "Text" %}{% assign t_regie = "Regie" %}
+          {% assign t_dram = "Dramaturgie" %}{% assign t_buehne = "Bühne & Kostüme" %}
+          {% assign t_musik = "Musik" %}{% assign t_licht = "Licht" %}
+          {% assign t_mit = "Mit" %}
+          {% assign t_prod = "Produktion" %}{% assign t_copro = "Koproduktion" %}
+        {% endif %}
+
+        <section class="project-credits">
+          <h2 class="project-credits__heading">{{ t_credits }}</h2>
+          <dl class="project-credits__list">
+            {% if c.text %}<dt>{{ t_text }}</dt><dd>{{ c.text }}</dd>{% endif %}
+            {% if c.regie %}<dt>{{ t_regie }}</dt><dd>{{ c.regie }}</dd>{% endif %}
+            {% if c.dramaturgie %}<dt>{{ t_dram }}</dt><dd>{{ c.dramaturgie }}</dd>{% endif %}
+            {% if c.buehne %}<dt>{{ t_buehne }}</dt><dd>{{ c.buehne }}</dd>{% endif %}
+            {% if c.musik %}<dt>{{ t_musik }}</dt><dd>{{ c.musik }}</dd>{% endif %}
+            {% if c.licht %}<dt>{{ t_licht }}</dt><dd>{{ c.licht }}</dd>{% endif %}
+            {% if c.mit %}<dt>{{ t_mit }}</dt><dd>{{ c.mit }}</dd>{% endif %}
+          </dl>
+
+          {% if c.produktion or c.koproduktion %}
+          <div class="project-credits__partners">
+            {% if c.produktion %}
+            <p class="project-credits__partner"><span class="project-credits__partner-label">{{ t_prod }}</span> {{ c.produktion }}</p>
+            {% endif %}
+            {% if c.koproduktion %}
+            <p class="project-credits__partner"><span class="project-credits__partner-label">{{ t_copro }}</span> {{ c.koproduktion }}</p>
+            {% endif %}
+          </div>
+          {% endif %}
+        </section>
+      {% endif %}
+
+    </div>
+  </div>
+</div> <!-- end section__neutral -->
+
+{% assign lang_articles = site.articles | where: "lang", page.lang %}
+
+{% assign articles = lang_articles | where: "press-ref", page.ref %}
+
+{% if articles.size > 0 %}
+
+<div class="section__press in-project">
+  <div class="row">
+    <h3 class="press-list__title">{% if page.lang == "fr" %}Presse — „{{ page.title }}“{% else %}Presse zu „{{ page.title }}“{% endif %}</h3>
+  </div>
+
+  {% include press-content-list.html %}
+
+</div> <!-- end section__press -->
+
+{% endif %}

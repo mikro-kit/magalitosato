@@ -1,0 +1,7 @@
+_site
+.sass-cache
+.jekyll-metadata
+.DS_Store
+# _projects = per-Datei-Symlinks in den _pool-Submodule,
+# werden von relink-pool.sh regeneriert — nicht einchecken.
+_projects/

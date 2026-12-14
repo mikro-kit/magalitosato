@@ -1,0 +1,74 @@
+// =====================
+// Color variables — magali tosato
+// =====================
+//
+// Gedämpftes Petrol/Teal (entsättigtes Verwandtes von mikro-kits Cyan)
+// + warmer, ruhiger Akzent (Terracotta/Ocker). Harmonierend, aber
+// eigenständig und erwachsener.
+
+// Petrol / Teal
+$petrol-deep:   #1f3b40;   // dunkles Petrol (Flächen, dunkle Sektionen)
+$petrol:        #2f5d63;   // Petrol mittel
+$petrol-soft:   #6a8f93;   // entsättigtes Teal (ruhige Flächen)
+
+// Warmer Akzent
+$terracotta:    #c06a4b;   // Terracotta (Links, Akzent)
+$ocker:         #c9a24b;   // Ocker (zweiter warmer Akzent)
+
+// Neutral
+$paper:         #f6f3ee;   // warmes Off-White (Grundfläche)
+$ink:           #23302f;   // fast-schwarz, leicht petrolstichig
+
+$white: #fff;
+$grey:  #aaa;
+$black: #000;
+
+$circle-white: rgba(255, 255, 255, .7);
+$quote-black:  rgba(35, 48, 47, .8);
+$transparent:  rgba(0, 0, 0, 0);
+$shadow-grey:  rgba(31, 59, 64, .35);
+
+// Color-Theme (Variablennamen beibehalten, damit die Partials unverändert bauen)
+$default-color: $petrol;
+
+$highlight-color01: $terracotta;
+$highlight-color02: $petrol-soft;
+$highlight-color03: $ocker;
+
+$text-color: $ink;
+$link-color: $terracotta;
+$visited-link-color: $petrol;
+
+$header-bg-color:  $shadow-grey;
+$header-text-color: $white;
+
+// Colors in Document
+$color-bg-section-title: $petrol-deep;
+$color-font-section-title: $paper;
+
+$color-bg-section-info: $paper;
+$color-font-section-info: $petrol-deep;
+
+$color-bg-section-projects: $paper;
+$color-font-section-projects: $ink;
+
+$color-bg-section-team: $paper;
+$color-font-section-team: $petrol-deep;
+
+$color-bg-section-press: $petrol-deep;
+$color-font-section-press: $paper;
+
+$color-bg-section-contact: $petrol-soft;
+
+$color-bg-section-footer: $petrol-deep;
+
+$color-bg-section-neutral: $paper;
+
+// Rückwärtskompatible Aliasse: einige Partials referenzieren noch die alten
+// mikro-kit-Farbnamen direkt. Auf die neue Palette gemappt, damit nichts bricht.
+$prussian-blue: $petrol-deep;
+$darker-yellow: $ocker;
+$vivid-cyan:    $terracotta;
+$strong-cyan:   $petrol;
+$dark-cyan:     $petrol-soft;
+$pure-yellow:   $terracotta;

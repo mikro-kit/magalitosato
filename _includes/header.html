@@ -1,0 +1,55 @@
+<header>
+  <div class="content__header">
+    <div class="header__logo">
+      <div class="js-menu-show"><i class="material-icons drawer__button-menu">menu</i></div>
+      <a class="site-title" href="{{ site.url }}/{% if page.lang == "fr" %}fr/{% else %}de/{% endif %}">{{ site.title | escape }}</a>
+    </div>
+    <nav class="header__menu-top">
+
+      {% comment %} magali tosato: Regiearbeiten / Weitere Projekte (eigene Seiten),
+         Biografie / Kontakt (Anker auf der Landing Page). {% endcomment %}
+      {% for item in site.data.nav.navItems %}
+        {% if item.top-url contains '#' %}
+          <a href="{{site.url}}/{% if page.lang == "fr" %}fr{% else %}de{% endif %}{{ item.top-url }}" class="header__menu-item">{{ item.title[page.lang] | downcase }}</a>
+        {% else %}
+          <a href="{{site.url}}/{% if page.lang == "fr" %}fr{% else %}de{% endif %}{{ item.top-url }}" class="header__menu-item">{{ item.title[page.lang] | downcase }}</a>
+        {% endif %}
+      {% endfor %}
+
+      <div class="header__switch-lang-btn">
+        {% assign references = site.documents | where:"ref", page.ref | sort: 'lang' %}
+        {% for reference in references %}
+          <a href="{{ reference.url }}" class="header__switch-lang-span {% if reference.lang == page.lang %}header__switch-lang-span--active{% endif %}">{% if forloop.first %}D{% else %}F{% endif %}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  </div>
+</header>
+<aside class="js-drawer drawer">
+  <nav class="js-drawer-container drawer__container">
+    <div class="drawer__logo">
+      <div class="js-menu-hide"><i class="material-icons drawer__button-close">close</i></div>
+      <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+    </div>
+    <div class="drawer__content">
+
+      {% assign array = page.url | split:"/" %}
+      {% for item in site.data.nav.navItems %}
+        {% case item.ref %}
+        {% when 'regie' %}
+          <a href="/{{ page.lang }}{{ item.side-url }}" class="drawer__menu-item {% if array contains 'regie' %}drawer__menu-item--active{% endif %}">{{ item.title[page.lang] | downcase }}</a>
+          {% comment %} Untermenü: Magalis Regiearbeiten (Flag oder credits.regie) {% endcomment %}
+          {% assign regie = site.projects | where: "lang", page.lang | where_exp: "p", "p.published != false" | sort: "year" | reverse %}
+          {% for project in regie %}
+            {% if project.magali_regie == true or project.credits.regie contains "Magali" %}
+              <a href="{{ project.url | relative_url }}" class="drawer__submenu-item {% if project.url == page.url %}drawer__menu-item--active{% endif %}">{{ project.title }}</a>
+            {% endif %}
+          {% endfor %}
+          {% continue %}
+        {% endcase %}
+
+        <a href="/{{ page.lang }}{{ item.side-url }}" class="drawer__menu-item" data-page="{{page.url}}">{{ item.title[page.lang] | downcase }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+</aside>

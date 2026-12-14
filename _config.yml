@@ -1,0 +1,101 @@
+# Jekyll-Konfiguration — magali tosato
+#
+# HINWEIS: Diese Datei wird bei `bundle exec jekyll serve` NICHT automatisch
+# neu geladen. Nach Änderungen den Server neu starten.
+
+# Site settings
+title: magali tosato
+email: magalitosato@gmail.com
+description: >
+  Regisseurin Magali Tosato — dokumentarische und (auto-)biografische
+  Theaterarbeiten, zweisprachig (FR/DE).
+url: "https://magalitosato.ch" # Platzhalter-Domain (siehe Plan, offene Schritte)
+
+# Build settings
+markdown: kramdown
+sass:
+  sass_dir: _sass
+
+# Collections
+collections:
+  projects:
+    output: true
+
+  arbeiten:
+    output: true
+
+  contact:
+
+  members:
+
+  fr:
+    output: true
+
+  de:
+    output: true
+
+# Defaults
+defaults:
+  -
+    scope:
+      path: "_projects/de"
+    values:
+      layout: "project"
+      lang: "de"
+
+  -
+    scope:
+      path: "_projects/fr"
+    values:
+      layout: "project"
+      lang: "fr"
+
+  -
+    scope:
+      path: "_members/de"
+    values:
+      layout: "member"
+      lang: "de"
+
+  -
+    scope:
+      path: "_members/fr"
+    values:
+      layout: "member"
+      lang: "fr"
+
+  -
+    scope:
+      path: "_arbeiten/de"
+    values:
+      lang: "de"
+
+  -
+    scope:
+      path: "_arbeiten/fr"
+    values:
+      lang: "fr"
+
+  -
+    scope:
+      path: "_contact/de"
+    values:
+      layout: "default"
+      lang: "de"
+
+  -
+    scope:
+      path: "_contact/fr"
+    values:
+      layout: "default"
+      lang: "fr"
+
+github: [metadata]
+
+plugins:
+  - jekyll-redirect-from
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - _pool/README.md

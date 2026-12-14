@@ -1,0 +1,48 @@
+{% comment %}
+  arbeiten-index.html — „Weitere Projekte" (eigener Topf _arbeiten, NICHT der Regie-Pool).
+  Drei Kategorien (Frontmatter `kategorie`): assistenz, lehre, recherche.
+  Gruppiert dargestellt, je Kategorie eine Überschrift.
+{% endcomment %}
+
+{% assign L = page.lang %}
+{% if L == "fr" %}
+  {% assign h = "autres projets" %}
+  {% assign k_assistenz = "assistanat à la mise en scène" %}
+  {% assign k_lehre     = "ateliers & enseignement" %}
+  {% assign k_recherche = "recherche" %}
+  {% assign empty_txt   = "Bientôt disponible." %}
+{% else %}
+  {% assign h = "Weitere Projekte" %}
+  {% assign k_assistenz = "Regieassistenz" %}
+  {% assign k_lehre     = "Workshops & Lehre" %}
+  {% assign k_recherche = "Recherche" %}
+  {% assign empty_txt   = "Folgt in Kürze." %}
+{% endif %}
+
+<div class="section__projects" id="Arbeiten">
+  <div class="row">
+    <h1 class="section__heading">{{ h }}</h1>
+  </div>
+
+  {% assign kats = "assistenz,lehre,recherche" | split: "," %}
+  {% for kat in kats %}
+    <div class="row">
+      {% if kat == "assistenz" %}<h2 class="section__heading">{{ k_assistenz }}</h2>
+      {% elsif kat == "lehre" %}<h2 class="section__heading">{{ k_lehre }}</h2>
+      {% else %}<h2 class="section__heading">{{ k_recherche }}</h2>{% endif %}
+    </div>
+    <div class="row content__projects">
+    {% assign items = site.arbeiten | where: "lang", L | where: "kategorie", kat | where_exp: "a", "a.published != false" | sort: "year" | reverse %}
+    {% if items.size == 0 %}
+      <div class="col-12 content__project-item"><p>{{ empty_txt }}</p></div>
+    {% else %}
+      {% for item in items %}
+      <div class="col-12 content__project-item">
+        <h3 class="project-card__title">{{ item.title }} <span class="project-card__meta-year">{{ item.year }}</span></h3>
+        {{ item.content }}
+      </div>
+      {% endfor %}
+    {% endif %}
+    </div>
+  {% endfor %}
+</div>
