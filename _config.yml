@@ -107,3 +107,13 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - _pool/README.md
+  # Im CI installiert `bundler-cache: true` die Gems lokal nach vendor/bundle.
+  # Ohne diesen Ausschluss scannt Jekyll dort das Site-Template und stolpert
+  # über welcome-to-jekyll.markdown.erb ("Invalid date" -> Build-Fehler).
+  - vendor/
+  - vendor/bundle/
+  - .bundle/
+  - node_modules/
+  - .github/
+  - relink-pool.sh
+  - README.md
