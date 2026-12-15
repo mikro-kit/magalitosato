@@ -19,7 +19,7 @@ layout: default
       {% else %}
         {% capture appendix %}{{ item }}.jpg {{ item }}w,{% endcapture %}
       {% endif %}
-      {{ memberpath | append: appendix }}
+      {{ memberpath | relative_url | append: appendix }}
     {% endfor %}
   {% endcapture %}
 

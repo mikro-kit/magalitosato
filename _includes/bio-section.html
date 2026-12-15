@@ -9,7 +9,7 @@
   {% for item in picWidth %}
     {% if forloop.last %}{% capture appendix %}{{ item }}.jpg {{ item }}w{% endcapture %}
     {% else %}{% capture appendix %}{{ item }}.jpg {{ item }}w,{% endcapture %}{% endif %}
-    {{ memberpath | append: appendix }}
+    {{ memberpath | relative_url | append: appendix }}
   {% endfor %}
 {% endcapture %}
 

@@ -17,14 +17,14 @@
       {% else %}
         {% capture appendix %}{{ item }}.jpg {{ item }}w,{% endcapture %}
       {% endif %}
-      {{ memberpath | append: appendix }}
+      {{ memberpath | relative_url | append: appendix }}
     {% endfor %}
   {% endcapture %}
 
     <div class="team-card">
-      <a href="{{ site.url }}/{{ page.lang }}/team#{{ member.title | replace:' ', '-' }}" class="team-card__link">
+      <a href="{{ '/' | append: page.lang | append: '/team' | relative_url }}#{{ member.title | replace:' ', '-' }}" class="team-card__link">
         <div class="team-card__img">
-          <img src="{{ memberpath | append: "1054.jpg" }}" alt="" srcset="{{ srcsetString }}">
+          <img src="{{ memberpath | relative_url | append: "1054.jpg" }}" alt="" srcset="{{ srcsetString }}">
         </div>
         <div class="team-card__content">
           <div class="team-card__title">{{ member.title }}</div>

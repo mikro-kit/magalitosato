@@ -9,7 +9,13 @@ email: magalitosato@gmail.com
 description: >
   Regisseurin Magali Tosato — dokumentarische und (auto-)biografische
   Theaterarbeiten, zweisprachig (FR/DE).
-url: "https://magalitosato.ch" # Platzhalter-Domain (siehe Plan, offene Schritte)
+# Domain magalitosato.ch ist noch NICHT registriert — die Seite läuft vorerst
+# unter der GitHub-Pages-Default-URL (Projekt-Pages der Org mikro-kit):
+#   https://mikro-kit.github.io/magalitosato/
+# Bei Domain-Registrierung: url auf "https://magalitosato.ch", baseurl auf ""
+# setzen und CNAME anlegen.
+url: "https://mikro-kit.github.io"
+baseurl: "/magalitosato"
 
 # Build settings
 markdown: kramdown
