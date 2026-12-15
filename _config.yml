@@ -10,11 +10,13 @@ description: >
   Regisseurin Magali Tosato — dokumentarische und (auto-)biografische
   Theaterarbeiten, zweisprachig (FR/DE).
 # Domain magalitosato.ch ist noch NICHT registriert — die Seite läuft vorerst
-# unter der GitHub-Pages-Default-URL (Projekt-Pages der Org mikro-kit):
-#   https://mikro-kit.github.io/magalitosato/
-# Bei Domain-Registrierung: url auf "https://magalitosato.ch", baseurl auf ""
-# setzen und CNAME anlegen.
-url: "https://mikro-kit.github.io"
+# als Projekt-Pages der Org mikro-kit. Die Org hat den Custom-Domain-CNAME
+# www.mikrokit.de (am Live-Repo gesetzt), der org-weit auch für Projekt-Pages
+# gilt. Live-URL dieser Seite: https://www.mikrokit.de/magalitosato/
+# (GitHub-Default https://mikro-kit.github.io/magalitosato/ leitet dorthin um).
+# Bei Registrierung von magalitosato.ch: url auf "https://magalitosato.ch",
+# baseurl auf "" setzen und eigenen CNAME anlegen.
+url: "https://www.mikrokit.de"
 baseurl: "/magalitosato"
 
 # Build settings
